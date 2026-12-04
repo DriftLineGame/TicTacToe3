@@ -14,7 +14,7 @@ from aiohttp import web, WSMsgType
 
 from engine import State
 
-VERSION = "3.3"
+VERSION = "4.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(HERE, *a)
 START_TIME = time.time()
@@ -442,8 +442,13 @@ routes = web.RouteTableDef()
 
 @routes.get("/api/status")
 async def api_status(request):
-    return ok(version=VERSION, online=len(HUB.conns), games=len(HUB.games),
-              queue={m: len(HUB.queue[m]) for m in MODES}, turn_seconds=CFG["turn_seconds"])
+    return ok(version=VERSION, online=len(HUB.conns), games=len(HUB.games), live=sum(1 for g in HUB.games.values() if g.rated),
+              watching=len(HUB.watching), queue={m: len(HUB.queue[m]) for m in MODES}, turn_seconds=CFG["turn_seconds"])
+
+
+@routes.get("/api/live")
+async def api_live(request):
+    return ok(games=HUB.live_list(), online=len(HUB.conns))
 
 
 @routes.post("/api/signup")
@@ -682,7 +687,18 @@ async def api_leaderboard(request):
     period = request.query.get("period", "all")
     if mode not in MODES or period not in ("day", "week", "month", "all"):
         return err("Bad leaderboard.")
-    return ok(mode=mode, period=period, rows=leaderboard(mode, period))
+    rows = leaderboard(mode, period, 100000)
+    u = auth_user(request)
+    me = None
+    if u:
+        for i, r in enumerate(rows):
+            if r["id"] == u["id"]:
+                me = dict(r, rank=i + 1)
+                break
+        if not me:
+            rt = get_rating(u["id"], mode)
+            me = {"id": u["id"], "rank": None, "games": rt["games"], "rating": round(rt["rating"]), "need": max(0, PLACEMENT_GAMES - rt["games"])}
+    return ok(mode=mode, period=period, rows=rows[:50], total=len(rows), me=me, placement=PLACEMENT_GAMES)
 
 
 # ======================= LIVE GAMES (WebSocket hub) =======================
@@ -697,6 +713,7 @@ class Game:
         self.timer = None
         self.over = False
         self.turn_secs = int(CFG["turn_seconds"].get(str(mode), 60))
+        self.watchers = set()  # websockets of people spectating (public ranked games only)
 
     def side_of(self, uid):
         return 1 if self.players[1] == uid else 2 if self.players[2] == uid else 0
@@ -709,6 +726,7 @@ class Hub:
         self.rooms = {}  # code -> dict(mode, host, t)
         self.games = {}  # gid -> Game
         self.user_game = {}  # uid -> gid
+        self.watching = {}  # websocket -> gid (spectators, signed in or guests)
         self.next_id = int(time.time() * 1000) % 10_000_000
 
     # ---------- messaging ----------
@@ -719,6 +737,17 @@ class Hub:
                 await ws.send_str(json.dumps(msg, separators=(",", ":")))
             except Exception:
                 pass
+
+    async def send_ws(self, ws, msg):
+        if ws is not None and not ws.closed:
+            try:
+                await ws.send_str(json.dumps(msg, separators=(",", ":")))
+            except Exception:
+                pass
+
+    async def to_watchers(self, g, msg):
+        for ws in list(g.watchers):
+            await self.send_ws(ws, msg)
 
     def users_brief(self, uid, mode):
         u = q1("SELECT * FROM users WHERE id=?", uid)
@@ -731,7 +760,54 @@ class Hub:
         return {"t": "state", "id": g.id, "mode": g.mode, "you": side, "rated": g.rated, "code": g.code,
                 "players": {1: self.users_brief(g.players[1], g.mode), 2: self.users_brief(g.players[2], g.mode)},
                 "moves": g.moves, "left": max(0, int((g.deadline - time.time()) * 1000)), "turn_secs": g.turn_secs,
-                "opp_online": g.players[3 - side] in self.conns}
+                "opp_online": g.players[3 - side] in self.conns, "specs": len(g.watchers)}
+
+    def watch_payload(self, g):
+        return {"t": "watch_state", "id": g.id, "mode": g.mode, "rated": g.rated,
+                "players": {1: self.users_brief(g.players[1], g.mode), 2: self.users_brief(g.players[2], g.mode)},
+                "moves": g.moves, "left": max(0, int((g.deadline - time.time()) * 1000)), "turn_secs": g.turn_secs,
+                "online": {1: g.players[1] in self.conns, 2: g.players[2] in self.conns}, "specs": len(g.watchers)}
+
+    def live_list(self):
+        out = []
+        for g in self.games.values():
+            if not g.rated or g.over:  # friend-code games are private: never listed or watchable
+                continue
+            P = {1: self.users_brief(g.players[1], g.mode), 2: self.users_brief(g.players[2], g.mode)}
+            out.append({"id": g.id, "mode": g.mode, "players": P, "moves": len(g.moves), "specs": len(g.watchers),
+                        "started": int(g.started), "turn": g.state.turn})
+        out.sort(key=lambda d: -(d["players"][1]["rating"] + d["players"][2]["rating"]))
+        return out[:40]
+
+    # ---------- spectating ----------
+    async def watch(self, ws, gid):
+        try:
+            gid = int(gid)
+        except (TypeError, ValueError):
+            gid = -1
+        g = self.games.get(gid)
+        if not g or g.over or not g.rated:
+            return await self.send_ws(ws, {"t": "watch_fail", "msg": "That game has ended or is private."})
+        if len(g.watchers) >= 300 or len(self.watching) >= 2000:
+            return await self.send_ws(ws, {"t": "watch_fail", "msg": "That game is full of spectators right now."})
+        await self.unwatch(ws)
+        g.watchers.add(ws)
+        self.watching[ws] = g.id
+        await self.send_ws(ws, self.watch_payload(g))
+        await self.spec_update(g)
+
+    async def unwatch(self, ws):
+        gid = self.watching.pop(ws, None)
+        g = self.games.get(gid)
+        if g and ws in g.watchers:
+            g.watchers.discard(ws)
+            await self.spec_update(g)
+
+    async def spec_update(self, g):
+        msg = {"t": "specs", "n": len(g.watchers)}
+        for uid in g.players.values():
+            await self.send(uid, msg)
+        await self.to_watchers(g, msg)
 
     # ---------- lobby ----------
     def leave_lobby(self, uid):
@@ -832,6 +908,7 @@ class Hub:
             g = self.games[gid]
             await self.send(uid, self.game_payload(g, uid))
             await self.send(g.players[3 - g.side_of(uid)], {"t": "opp", "online": True})
+            await self.to_watchers(g, {"t": "pstatus", "side": g.side_of(uid), "online": True})
 
     async def move(self, uid, cell, worm, n):
         gid = self.user_game.get(uid)
@@ -855,6 +932,7 @@ class Hub:
         msg = {"t": "move", "cell": cell, "worm": 1 if worm else 0, "n": len(g.moves) - 1, "left": max(0, int((g.deadline - time.time()) * 1000))}
         for uid in g.players.values():
             await self.send(uid, msg)
+        await self.to_watchers(g, msg)
 
     async def resign(self, uid):
         g = self.games.get(self.user_game.get(uid))
@@ -882,6 +960,10 @@ class Hub:
         msg = {"t": "end", "winner": winner, "reason": reason, "rated": g.rated, "ratings": info}
         for uid in (x, o):
             await self.send(uid, msg)
+        await self.to_watchers(g, msg | {"t": "watch_end"})
+        for ws in list(g.watchers):
+            self.watching.pop(ws, None)
+        g.watchers.clear()
 
     # ---------- connections ----------
     async def on_connect(self, uid, ws):
@@ -903,6 +985,7 @@ class Hub:
             g = self.games.get(self.user_game.get(uid))
             if g:
                 await self.send(g.players[3 - g.side_of(uid)], {"t": "opp", "online": False})
+                await self.to_watchers(g, {"t": "pstatus", "side": g.side_of(uid), "online": False})
 
 
 HUB = Hub()
@@ -922,14 +1005,18 @@ async def ws_handler(request):
         # first message must be {"t":"auth","token":...}
         msg = await ws.receive(timeout=10)
         d = json.loads(msg.data) if msg.type == WSMsgType.TEXT else {}
+        guest = d.get("t") == "guest"  # not signed in: can only watch public games
         u = user_from_token(d.get("token")) if d.get("t") == "auth" else None
-        if not u:
+        if not u and not guest:
             await ws.send_str(json.dumps({"t": "auth_fail"}))
             await ws.close()
             return ws
-        uid = u["id"]
-        await ws.send_str(json.dumps({"t": "hello", "user": {"id": uid, "name": u["name"]}, "online": len(HUB.conns) + 1}))
-        await HUB.on_connect(uid, ws)
+        if guest:
+            await ws.send_str(json.dumps({"t": "hello", "user": None, "online": len(HUB.conns)}))
+        else:
+            uid = u["id"]
+            await ws.send_str(json.dumps({"t": "hello", "user": {"id": uid, "name": u["name"]}, "online": len(HUB.conns) + 1}))
+            await HUB.on_connect(uid, ws)
         bucket = deque()
         async for msg in ws:
             if msg.type != WSMsgType.TEXT:
@@ -946,6 +1033,17 @@ async def ws_handler(request):
                 continue
             t = d.get("t")
             mode = d.get("mode") if d.get("mode") in MODES else 3
+            if t == "watch":
+                await HUB.watch(ws, d.get("id"))
+                continue
+            if t == "unwatch":
+                await HUB.unwatch(ws)
+                continue
+            if t == "ping":
+                await HUB.send_ws(ws, {"t": "pong"})
+                continue
+            if uid is None:  # guests can only watch
+                continue
             if t == "queue":
                 await HUB.enqueue(uid, mode)
             elif t == "cancel":
@@ -961,13 +1059,12 @@ async def ws_handler(request):
                 await HUB.resign(uid)
             elif t == "resume":
                 await HUB.resume(uid)
-            elif t == "ping":
-                await HUB.send(uid, {"t": "pong"})
     except (asyncio.TimeoutError, ValueError):
         pass
     except Exception as e:
         log("!! ws error:", repr(e))
     finally:
+        await HUB.unwatch(ws)
         if uid is not None:
             await HUB.on_disconnect(uid, ws)
     return ws

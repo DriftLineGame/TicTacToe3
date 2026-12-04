@@ -308,6 +308,78 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .musicpick button.on b:before{content:"♪ ";color:var(--violet)}
 .topbar .icon-btn{flex:none}
 @media (min-width:700px){ .stage{padding:0 20px} }
+/* ---------- v4.0: player strip, live games, leaderboards page ---------- */
+.vsbar{gap:6px;padding:2px 12px 6px}
+.vp{position:relative;padding:6px 9px;gap:8px;border-radius:16px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.vp.act{box-shadow:0 6px 18px color-mix(in srgb,var(--pc) 28%,transparent);transform:translateY(-1px)}
+.vp.won{border-color:#FACC15;box-shadow:0 0 0 3px rgba(250,204,21,.25)}
+.pmk{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:#fff;font-family:"Archivo Black";font-size:14px}
+.vp .vn b{font-size:13.5px}.vp .vn span{font-size:11px}
+.vw{position:absolute;left:8px;bottom:-7px;display:flex;gap:1px;background:#fff;border-radius:99px;padding:1px 5px;box-shadow:0 1px 0 var(--line)}
+.vw i{font-size:9.5px;color:var(--grey);font-style:normal;font-weight:700}
+.vp:has(.vw:not(.hidden)){margin-bottom:6px}
+.vmid{flex:none;font-family:"Archivo Black";font-size:11.5px;color:var(--grey);min-width:26px;text-align:center}
+.vmid.specs{font-family:inherit;font-weight:800;font-size:12.5px;color:#fff;background:var(--grad);border-radius:99px;padding:3px 8px;display:flex;align-items:center;gap:3px;animation:bump .55s cubic-bezier(.2,1.7,.4,1)}
+#game.face .vsbar{display:none}
+.livetag{display:inline-block;background:#EF4444;color:#fff;border-radius:6px;padding:0 5px;font-size:10px;letter-spacing:.06em;margin-right:3px;animation:breathe 1.6s infinite}
+.send-info .arrow.live{background:#EF4444;font-size:11px;animation:breathe 1.6s infinite}
+.pulse{display:inline-block;width:11px;height:11px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:pulse 1.6s infinite;vertical-align:middle}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.hcard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:11px 12px;text-align:left;box-shadow:0 1px 0 var(--line);transition:transform .12s}
+.hcard:active{transform:scale(.98)}
+.hcard .hic{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:#F5F3FF}
+.hcard div{flex:1;min-width:0}.hcard b{display:block;font-weight:800;font-size:15.5px}.hcard div span{display:block;font-size:12.5px;color:var(--grey);margin-top:1px}
+.hcard .go2{flex:none;font-family:"Archivo Black";font-size:12px;color:var(--violet);background:#F5F3FF;border-radius:10px;padding:7px 10px}
+.live-card .hic{background:#FEF2F2}.live-card.hot{box-shadow:0 0 0 2px rgba(239,68,68,.35),0 8px 22px rgba(239,68,68,.14)}
+.live-card.hot .go2{background:#EF4444;color:#fff}
+/* live sheet */
+.live h2{display:flex;align-items:center;gap:10px}.lrows{display:flex;flex-direction:column;gap:10px;margin:12px 0 4px;max-height:58vh;overflow:auto;padding:2px}
+.lcard{background:#fff;border-radius:18px;padding:10px 12px 8px;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(80,50,160,.07);text-align:left;border:2px solid transparent;transition:transform .12s,border-color .2s}
+.lcard:active{transform:scale(.98);border-color:var(--violet)}
+.ltop{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800}
+.lmode{background:var(--grad);color:#fff;border-radius:7px;padding:2px 7px}.ldot{color:#EF4444;animation:breathe 1.6s infinite}.lmeta{margin-left:auto;color:var(--grey)}
+.lvs{display:flex;align-items:center;gap:6px;margin-top:8px}.lv{font-family:"Archivo Black";font-size:12px;color:var(--grey)}
+.lside{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:14px;background:#FAF9FD;border:2px solid transparent}
+.lside.act{border-color:var(--pc)}.lside b{font-size:13.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lside span{font-size:11px;color:var(--grey);font-weight:700}
+.lwatch{text-align:right;font-family:"Archivo Black";font-size:12px;color:var(--violet);margin-top:6px}
+.lempty{text-align:center;padding:22px 10px;display:flex;flex-direction:column;gap:4px;align-items:center}.lempty .lem{font-size:38px}.lempty b{font-size:16px}.lempty span{color:var(--grey);font-size:13.5px;max-width:300px}
+.wrates{display:flex;flex-direction:column;gap:8px;margin:12px 0 2px}
+.wr{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:7px 10px;border-left:4px solid var(--pc)}
+.wr div{flex:1;text-align:left;line-height:1.15}.wr b{display:block;font-size:14px}.wr span{font-size:12px;color:var(--grey);font-weight:700}
+.wr em{font-style:normal;font-family:"Archivo Black";font-size:16px}.wr em.up{color:#14B8A6}.wr em.down{color:#EF4444}
+/* leaderboards page */
+#lb{flex-direction:column;padding:var(--sat) 0 0;background:radial-gradient(120% 50% at 50% 0%,rgba(139,92,246,.16),transparent 70%)}
+.live-ic{position:relative}
+.lbscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 14px 110px;display:flex;flex-direction:column;gap:12px;max-width:620px;width:100%;margin:0 auto}
+.lbscroll>*{flex-shrink:0}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:7px 13px;border-radius:99px;background:#fff;font-weight:800;font-size:13px;color:var(--grey);box-shadow:0 1px 0 var(--line);transition:all .2s}
+.chips button.on{background:var(--ink);color:#fff}
+.lbnote{font-size:12.5px;color:var(--grey);text-align:center;margin:-2px 0 0}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin-top:6px;min-height:250px}
+.podload{grid-column:1/4;height:230px;border-radius:20px;background:linear-gradient(90deg,#fff 0%,#F5F3FF 50%,#fff 100%);background-size:200% 100%;animation:shimmer 1.2s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.pod{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;animation:podrise .6s cubic-bezier(.2,1.3,.4,1) both}
+.pod.p1{animation-delay:.12s}.pod.p3{animation-delay:.06s}
+@keyframes podrise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.pod .pav{position:relative;margin-bottom:2px}.pod .crown{position:absolute;top:-22px;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:24px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
+.pod b{font-size:14px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .pscore{font-family:"Archivo Black";font-size:19px;line-height:1}.pod .pscore small{font-family:inherit;font-size:10px;color:var(--grey);font-weight:800;margin-left:2px}
+.pblock{width:100%;border-radius:16px 16px 6px 6px;display:grid;place-items:start center;padding-top:8px;color:#fff;font-family:"Archivo Black";font-size:26px;margin-top:6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 10px 24px rgba(80,50,160,.18)}
+.p1 .pblock{height:96px;background:linear-gradient(180deg,#A78BFA,#8B5CF6)}
+.p2 .pblock{height:70px;background:linear-gradient(180deg,#F472B6,#EC4899)}
+.p3 .pblock{height:52px;background:linear-gradient(180deg,#60A5FA,#3B82F6)}
+.pod.me b{color:var(--violet)}.pod.empty{opacity:.55}.pod.empty .pblock{background:#DDD6FE}
+.avatar.ghost{width:56px;height:56px;font-size:24px;background:#EDE9FE;color:var(--grey);font-weight:800}
+.lblist{display:flex;flex-direction:column;gap:6px}
+.lblist .lbr{background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 1px 0 var(--line)}
+.lbr.me{box-shadow:0 0 0 2px var(--violet)}
+.lbme{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--sab));max-width:600px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:20px;padding:9px 12px;box-shadow:0 12px 30px rgba(31,27,46,.35);animation:podrise .5s both}
+.lbme .mrk{font-family:"Archivo Black";font-size:18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;min-width:34px}
+.lbme .mt{flex:1;min-width:0;line-height:1.15;font-weight:700;font-size:14px}.lbme .mt b{display:block}.lbme .mt small{color:#C4BFD6;font-size:11.5px;font-weight:600}
+.lbme .mscore{font-family:"Archivo Black";font-size:18px;text-align:right;line-height:1}.lbme .mscore small{display:block;font-family:inherit;font-size:10px;color:#C4BFD6;font-weight:800}
+.lbme button.pri{flex:none;background:var(--grad);color:#fff;font-weight:800;border-radius:12px;padding:9px 14px;font-size:13px}
+
 </style>
 </head>
 <body>
@@ -343,7 +415,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
         <button class="me-card" id="meCard"></button>
         <div class="btn2"><button id="createRoomBtn">Create a friend game</button><button id="joinRoomBtn">Join with a code</button></div>
       </div>
-      <button class="link-btn" id="lbBtn">🏆 Leaderboards &amp; how ranking works</button>
+      <button class="hcard live-card hidden" id="liveBtn"><span class="hic"><span class="pulse"></span></span><div><b>Live games</b><span id="liveSub">Watch ranked games as they happen</span></div><span class="go2">WATCH</span></button>
+      <button class="hcard lb-card hidden" id="lbBtn"><span class="hic">🏆</span><div><b>Leaderboards</b><span>Top players today, this week &amp; all-time</span></div><span class="go2">VIEW</span></button>
     </div>
     <div id="layoutRow" class="hidden" style="display:flex;flex-direction:column;gap:8px">
       <div class="seg" id="layoutSeg"><button data-v="same">Same side</button><button data-v="face">Face to face</button></div>
@@ -370,7 +443,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     </div>
     <button id="rulesBtn" class="link-btn">How to play this mode</button>
     <button id="vibeBtn" class="link-btn" style="color:var(--grey);font-size:13.5px;padding:2px"></button>
-    <div class="brand"><span class="sc-bubble"><span>SC</span></span>Powered by SCODE <span class="ver">· v3.2</span></div>
+    <div class="brand"><span class="sc-bubble"><span>SC</span></span>Powered by SCODE <span class="ver">· v4.0</span></div>
   </div>
 </section>
 
@@ -403,9 +476,37 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
       <button id="wormBtn" class="worm-btn hidden"></button>
       <button id="confirmBtn" class="confirm-btn" disabled>CONFIRM</button>
     </div>
-    <div class="gfoot"><span class="sc-bubble"><span>SC</span></span>Powered by SCODE · v3.2</div>
+    <div class="gfoot"><span class="sc-bubble"><span>SC</span></span>Powered by SCODE · v4.0</div>
   </div>
   <div id="pBot" class="ppanel bot"></div>
+</section>
+
+
+<!-- ================= LEADERBOARDS ================= -->
+<section id="lb" class="screen">
+  <header class="topbar">
+    <button id="lbBack" class="icon-btn" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#1F1B2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="gtitle"><b>Leaderboards</b><span id="lbSub">All-time</span></div>
+    <button id="lbLiveBtn" class="icon-btn live-ic" aria-label="Live games"><span class="pulse"></span></button>
+  </header>
+  <div class="lbscroll" id="lbScroll">
+    <div class="seg" id="lbModes"><button data-v="1">Classic</button><button data-v="2">Ultimate</button><button data-v="3">Cubed³</button></div>
+    <div class="chips" id="lbPeriods"><button data-v="day">Today</button><button data-v="week">This week</button><button data-v="month">This month</button><button data-v="all">All-time</button></div>
+    <p class="lbnote" id="lbNote"></p>
+    <div class="podium" id="lbPodium"></div>
+    <div class="lblist" id="lbList"></div>
+    <details class="how"><summary>How ranking works</summary>
+      <p>Everyone starts at <b>1000</b>. Ranked wins and losses move your rating with the same Elo system chess uses:</p>
+      <ul><li>Beat a <b>stronger</b> player and you gain a lot. Beat a weaker one and you only gain a little.</li>
+      <li>Lose to a weaker player and you drop a lot. Draws pull you toward your opponent.</li>
+      <li>Your first <b>10 games are placement</b>: ratings move fast (up to ±40) while the game figures you out. After that ±24, then ±16, and only ±12 once you reach Master.</li>
+      <li>Classic, Ultimate and Cubed³ each have their own rating.</li></ul>
+      <div class="tiers" id="lbTiers"></div>
+      <p class="sub2">Grandmaster means beating other strong players far more often than you lose. Most players settle around Silver or Gold.</p>
+    </details>
+    <div class="brand"><span class="sc-bubble"><span>SC</span></span>Powered by SCODE <span class="ver">· v4.0</span></div>
+  </div>
+  <div id="lbMe" class="lbme hidden"></div>
 </section>
 
 <div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
@@ -662,7 +763,7 @@ function ENGINE() {
 <script>
 "use strict";
 const E = ENGINE();
-const VERSION = "v3.2";
+const VERSION = "v4.0";
 const $ = id => document.getElementById(id);
 const POS = ["top-left", "top-middle", "top-right", "middle-left", "centre", "middle-right", "bottom-left", "bottom-middle", "bottom-right"];
 const COL = { 1: "#EC4899", 2: "#3B82F6" };
@@ -864,11 +965,13 @@ function newGame(cfg, saved) {
   refreshLegal();
 }
 function isAI(p) { return G.cfg.opp === "ai" && p !== G.cfg.human; }
-function isRemote(p) { return G.cfg.opp === "online" && p !== G.cfg.human; }
+function isRemote(p) { return (G.cfg.opp === "online" && p !== G.cfg.human) || G.cfg.opp === "watch"; }
+function isWatch() { return !!(G && G.cfg.opp === "watch"); }
 function notLocal(p) { return isAI(p) || isRemote(p); }
 const ON = () => (typeof Online !== "undefined" ? Online : null);
 function pname(p, short) {
   const m = p === 1 ? "X" : "O";
+  if (G.cfg.opp === "watch") return (G.cfg.players && G.cfg.players[p] && G.cfg.players[p].name) || m;
   if (G.cfg.opp === "online") return p === G.cfg.human ? (short ? "You" : `You (${m})`) : ((G.cfg.players && G.cfg.players[p] && G.cfg.players[p].name) || "Opponent");
   if (G.cfg.opp !== "ai") return m;
   return p === G.cfg.human ? (short ? "You" : `You (${m})`) : (short ? "AI" : `AI (${m})`);
@@ -879,7 +982,7 @@ function refreshLegal() {
   G.legalGames = new Set(G.legal.map(c => (c / 81) | 0));
 }
 function save() {
-  if (!G || G.cfg.opp === "online") return;
+  if (!G || G.cfg.opp === "online" || G.cfg.opp === "watch") return;
   try {
     if (G.s.winner) localStorage.removeItem(SAVE_KEY);
     else localStorage.setItem(SAVE_KEY, JSON.stringify({ cfg: G.cfg, s: E.toJSON(G.s), view: G.view, v: VERSION }));
@@ -1329,11 +1432,9 @@ function updateHUD() {
   else if (isRemote(p)) pill.innerHTML = `<span class="m">${p === 1 ? "X" : "O"}</span>${esc(pname(p, true))}${G.pending >= 0 ? "'s move" : "'s turn"}<span class="clock"></span>`;
   else pill.innerHTML = `<span class="m">${p === 1 ? "X" : "O"}</span>${isAI(p) ? (G.pending >= 0 ? "AI's move" : `AI thinking<span class="dots"></span>`) : (G.cfg.opp !== "pass" ? "Your turn" : `${p === 1 ? "X" : "O"}'s turn`)}${G.cfg.opp === "online" ? `<span class="clock"></span>` : ""}`;
   const z = E.zone(s, G.worm);
-  $("status").innerHTML = ended ? endLine() : (notLocal(p) ? (G.pending >= 0 ? `Here's ${isAI(p) ? "the AI's" : esc(pname(p, true)) + "'s"} move. Watch where it sends you!` : (isAI(p) ? "The AI is choosing a move…" : `Waiting for <b>${esc(pname(p, true))}</b>…`)) : zoneText(s, z));
-  if (s.L === 3) {
-    const w = $("worms"); w.classList.remove("hidden");
-    w.innerHTML = [1, 2].map(q => `<span class="w" style="color:${COL[q]}">${q === 1 ? "X" : "O"} ${planetSVG(COL[q]).repeat(s.worm[q])}${s.worm[q] === 0 ? "—" : ""}</span>`).join("");
-  } else $("worms").classList.add("hidden");
+  $("status").innerHTML = ended ? endLine() : isWatch() ? watchLine(p) : (notLocal(p) ? (G.pending >= 0 ? `Here's ${isAI(p) ? "the AI's" : esc(pname(p, true)) + "'s"} move. Watch where it sends you!` : (isAI(p) ? "The AI is choosing a move…" : `Waiting for <b>${esc(pname(p, true))}</b>…`)) : zoneText(s, z));
+  $("worms").classList.add("hidden");
+  updateStrip();
   updateActions();
   const gm = $("game"); gm.classList.toggle("oturn", p === 2 && !s.winner);
   document.querySelector(".tglow.x").classList.toggle("on", p === 1 && !s.winner);
@@ -1341,6 +1442,39 @@ function updateHUD() {
   if (G.shownTurn !== p) { G.shownTurn = p; pill.classList.remove("bump"); void pill.offsetWidth; pill.classList.add("bump"); }
   $("faceBtn").classList.toggle("hidden", G.cfg.opp !== "pass");
   if (isFace()) renderPanels();
+}
+// ---- player strip: who's playing, whose turn, wormholes left, clocks (online), spectators
+function stripWho(p) {
+  const P = G.cfg.players && G.cfg.players[p];
+  if (P) return { name: P.name + (p === G.cfg.human ? " (you)" : ""), sub: `${p === 1 ? "X" : "O"} · ${P.rating}`, av: typeof avatarHTML === "function" ? avatarHTML(P, 30) : "" };
+  if (G.cfg.opp === "ai") return p === G.cfg.human ? { name: "You", sub: p === 1 ? "X · goes first" : "O · goes second" } : { name: "AI", sub: `${p === 1 ? "X" : "O"} · ${DIFF_NAME[G.cfg.diff]}` };
+  return { name: `Player ${p === 1 ? "X" : "O"}`, sub: p === 1 ? "goes first" : "goes second" };
+}
+function buildStrip() {
+  const bar = $("vsbar"); if (!G) return;
+  bar.classList.remove("hidden");
+  bar.innerHTML = [1, 2].map(p => { const w = stripWho(p);
+    return `<div class="vp" id="vp${p}" style="--pc:${COL[p]}">${w.av || `<span class="pmk">${p === 1 ? "X" : "O"}</span>`}<div class="vn"><b>${esc(w.name)}</b>
+      <span id="vs${p}">${esc(w.sub)}</span></div><div class="vw" id="vw${p}"></div><div class="vclock" id="vc${p}"></div></div>`; })
+    .join(`<div class="vmid" id="vmid">VS</div>`);
+  updateStrip();
+}
+function updateStrip() {
+  if (!G || !$("vp1")) return;
+  const s = G.s, over = s.winner || G.forcedEnd;
+  for (const p of [1, 2]) {
+    $("vp" + p).classList.toggle("act", !over && s.turn === p);
+    $("vp" + p).classList.toggle("won", !!over && (s.winner === p || (G.forcedEnd && G.forcedEnd.winner === p)));
+    const w = $("vw" + p); w.classList.toggle("hidden", s.L !== 3);
+    if (s.L === 3) w.innerHTML = s.worm[p] ? planetSVG(COL[p], 13).repeat(s.worm[p]) : `<i>no wormholes</i>`;
+  }
+  const n = ON() ? Online.specs : 0, mid = $("vmid");
+  if (mid) { mid.innerHTML = n > 0 ? `<span class="eye">👁</span>${n}` : "VS"; mid.classList.toggle("specs", n > 0); mid.title = n > 0 ? `${n} watching` : ""; }
+}
+function watchLine(p) {
+  const n = G.s.moves;
+  if (G.pending >= 0) return `Move ${n + 1}: <b>${esc(pname(p))}</b> plays here. ${G.pinfo ? sendLine() : ""}`;
+  return `Move ${n + 1} · <b>${esc(pname(p))}</b> is thinking<span class="dots"></span>`;
 }
 function endLine() {
   if (G.forcedEnd && ON()) return Online.endLine();
@@ -1352,6 +1486,14 @@ function planetSVG(c, size = 15) {
 }
 function updateActions() {
   const s = G.s, p = s.turn, conf = $("confirmBtn"), info = $("sendInfo"), wb = $("wormBtn");
+  if (isWatch()) {
+    const ended = s.winner || G.forcedEnd, n = ON() ? Online.specs : 0;
+    wb.classList.add("hidden"); conf.classList.toggle("hidden", !ended);
+    conf.disabled = false; conf.textContent = "MORE LIVE GAMES"; conf.classList.remove("ready");
+    info.innerHTML = ended ? `<span class="arrow">★</span><span>${endLine()}</span>`
+      : `<span class="arrow live">●</span><span><b>Watching live</b>${n > 1 ? ` with ${n - 1} other${n === 2 ? "" : "s"}` : ""}.${s.L === 3 ? " Tap the map to look around." : ""}</span>`;
+    return;
+  }
   const human = !s.winner && !G.forcedEnd && !notLocal(p) && !G.busy;
   conf.classList.toggle("hidden", s.L === 1 && !s.winner);
   wb.classList.toggle("hidden", s.L !== 3 || !!s.winner);
@@ -1472,7 +1614,7 @@ function commit(cell) {
   G.worm = false; G.lastT = now(); G.pending = -1; G.pinfo = null;
   SFX.place(p); haptic("medium");
   if (cpt) { sparks(cpt[0], cpt[1], pc, 16, 4.5, 3); ring(cpt[0], cpt[1], pc, cr[2] * .9, 3, 420); }
-  const good = G.cfg.opp === "pass" || p === G.cfg.human;
+  const good = G.cfg.opp === "pass" || G.cfg.opp === "watch" || p === G.cfg.human;
   // the send: an orb flies to where the opponent must play
   const tgt = sendTarget(s);
   if (cpt && tgt) setTimeout(() => orb(cpt, tgt, COL[3 - p], () => { ring(tgt[0], tgt[1], COL[3 - p], 34, 3, 500); sparks(tgt[0], tgt[1], COL[3 - p], 10, 3, 2.5); SFX.arrive(); }, 520), 140);
@@ -1518,11 +1660,11 @@ function maybeAI() {
 }
 function endGame() {
   const s = G.s, w = s.winner; G.endT = now(); G.over = true; updateHUD(); save();
-  const vsAI = G.cfg.opp !== "pass", humanWon = !vsAI || w === G.cfg.human;
+  const watch = isWatch(), vsAI = G.cfg.opp !== "pass" && !watch, humanWon = !vsAI || w === G.cfg.human;
   setTimeout(() => {
     if (w === 3) { SFX.tieTune(); stamp("TIE!", "#8E87A6"); }
     else if (humanWon) { SFX.fanfare(); confetti(220); setTimeout(() => confetti(160), 900); fireworks(9, 2600);
-      stamp(vsAI ? "YOU WIN!" : `${w === 1 ? "X" : "O"} WINS!`, COL[w], isFace() && w === 2); shake(true); }
+      stamp(vsAI ? "YOU WIN!" : watch ? `${String(pname(w)).toUpperCase().slice(0, 12)} WINS!` : `${w === 1 ? "X" : "O"} WINS!`, COL[w], isFace() && w === 2); shake(true); }
     else { SFX.sadTrombone(); stamp(G.cfg.opp === "online" ? "YOU LOST" : "AI WINS", "#6B6880"); const st = $("stage"); st.classList.add("sad"); setTimeout(() => st.classList.remove("sad"), 2600); shake(false); }
   }, 350);
   haptic("max");
@@ -1531,6 +1673,7 @@ function endGame() {
 function showEnd() {
   if (!G) return;
   if (G.cfg.opp === "online" && ON()) return Online.showEnd();
+  if (isWatch() && ON()) return Online.showWatchEnd();
   const w = G.s.winner, vsAI = G.cfg.opp === "ai";
   const lose = vsAI && w !== 3 && w !== G.cfg.human;
   let title, sub, medal;
@@ -1543,7 +1686,7 @@ function showEnd() {
   $("eView").onclick = () => closeSheet();
   $("eAgain").onclick = () => { closeSheet(); rematch(); };
 }
-function rematch() { if (G.cfg.opp === "online" && ON()) return Online.again(); startGame(G.cfg); }
+function rematch() { if (isWatch() && ON()) return Online.liveSheet(); if (G.cfg.opp === "online" && ON()) return Online.again(); startGame(G.cfg); }
 
 // ======================= INPUT =======================
 function boardTap(ev) {
@@ -1573,7 +1716,7 @@ function boardTap(ev) {
 function confirmMove() {
   SFX.init();
   if (!G) return;
-  if (G.s.winner || G.forcedEnd) return rematch();
+  if (G.s.winner || G.forcedEnd || isWatch()) return rematch();
   if (G.pending < 0 || G.busy || notLocal(G.s.turn)) return;
   commit(G.pending);
 }
@@ -1610,12 +1753,12 @@ function startGame(cfg, saved) {
   newGame(cfg, saved);
   if (!saved) save();
   $("gTitle").textContent = MODE_NAME[cfg.L];
-  $("gSub").textContent = cfg.opp === "ai" ? `vs AI · ${DIFF_NAME[cfg.diff]}` : cfg.opp === "online" ? Online.subtitle(cfg) : "Pass & Play";
-  if (ON()) Online.onStart();
+  $("gSub").innerHTML = cfg.opp === "ai" ? `vs AI · ${DIFF_NAME[cfg.diff]}` : (cfg.opp === "online" || cfg.opp === "watch") ? Online.subtitle(cfg) : "Pass &amp; Play";
+  buildStrip();
   show("game"); $("game").classList.toggle("face", isFace());
   requestAnimationFrame(() => { layout(); autoView(); G.viewT = -1e9; G.startT = now(); updateHUD(); maybeAI(); });
 }
-function goHome() { closeSheet(); G = null; if (ON()) { Online.cancelLobby(); $("netBanner").classList.add("hidden"); } workerCb = null; if (worker) { worker.terminate(); makeWorker(); } refreshHome(); show("home"); }
+function goHome() { closeSheet(); G = null; if (ON()) { Online.cancelLobby(); Online.stopWatching(); $("netBanner").classList.add("hidden"); } workerCb = null; if (worker) { worker.terminate(); makeWorker(); } refreshHome(); show("home"); }
 $("homeBtn").onclick = () => { SFX.init(); SFX.tap(); if (G && G.cfg.opp === "online" && !G.s.winner && !G.forcedEnd && ON()) return Online.confirmLeave(); goHome(); };
 
 function openSheet(html) { $("sheet").innerHTML = html; $("modal").classList.remove("hidden"); }
@@ -1739,6 +1882,7 @@ const Online = {
   base: null, status: "checking", info: null,
   token: localStorage.getItem("ttt3-token") || null, me: null,
   ws: null, ready: false, outbox: [], retry: 0, lobby: null, lobbyT: 0, endInfo: null, deadline: 0, oppOnline: true, lastMode: 3,
+  wsGuest: false, watchGid: null, specs: 0, watchEnd: null, liveTimer: 0, liveCount: 0,
 
   // ---------- server discovery ----------
   async discover() {
@@ -1754,7 +1898,7 @@ const Online = {
       const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
       const r2 = await fetch(base + "/api/status", { signal: ctl.signal });
       const d = await r2.json(); if (!d.ok) throw new Error("bad status");
-      this.base = base; this.info = d; this.status = "online";
+      this.base = base; this.info = d; this.status = "online"; this.liveCount = d.live || 0;
       if (this.token) await this.loadMe();
     } catch (e) { this.status = "offline"; this.base = null; }
     this.refreshHome();
@@ -1775,7 +1919,8 @@ const Online = {
   },
   setSession(d) {
     this.token = d.token; localStorage.setItem("ttt3-token", d.token); this.me = d.user;
-    this.connect(); this.refreshHome();
+    if (this.ws && this.wsGuest) { const old = this.ws; this.ws = null; this.ready = false; try { old.close(); } catch (e) {} }
+    this.connect(); if (this.watchGid) this.send({ t: "watch", id: this.watchGid }); this.refreshHome();
   },
   signOutLocal() {
     this.token = null; this.me = null; localStorage.removeItem("ttt3-token");
@@ -1784,16 +1929,16 @@ const Online = {
 
   // ---------- websocket ----------
   connect() {
-    if (!this.base || !this.token || (this.ws && this.ws.readyState <= 1)) return;
-    const ws = new WebSocket(this.base.replace(/^http/, "ws") + "/ws"); this.ws = ws; this.ready = false;
-    ws.onopen = () => ws.send(JSON.stringify({ t: "auth", token: this.token }));
+    if (!this.base || (!this.token && !this.watchGid) || (this.ws && this.ws.readyState <= 1)) return;
+    const ws = new WebSocket(this.base.replace(/^http/, "ws") + "/ws"); this.ws = ws; this.ready = false; this.wsGuest = !this.token;
+    ws.onopen = () => ws.send(JSON.stringify(this.token ? { t: "auth", token: this.token } : { t: "guest" }));
     ws.onmessage = e => { try { this.handle(JSON.parse(e.data)); } catch (err) { console.error(err); } };
     ws.onclose = () => {
       if (this.ws !== ws) return;
       this.ready = false; this.ws = null;
       if (this.lobby) { this.lobby = null; closeSheet(); toast("Lost connection to the game server", "#6B6880"); }
-      if (this.token && this.status === "online") {
-        if (this.inGame()) $("netBanner").classList.remove("hidden");
+      if ((this.token || this.watchGid) && this.status === "online") {
+        if (this.inGame() || this.watchGid) $("netBanner").classList.remove("hidden");
         const wait = Math.min(10000, 1000 * Math.pow(2, this.retry++));
         setTimeout(() => this.connect(), wait);
         if (this.retry > 4) this.discover();
@@ -1810,7 +1955,9 @@ const Online = {
       case "hello":
         this.ready = true; this.retry = 0; $("netBanner").classList.add("hidden");
         if (this.inGame()) this.send({ t: "resume" });
-        for (const m of this.outbox.splice(0)) this.ws.send(JSON.stringify(m));
+        const box = this.outbox.splice(0);
+        if (this.watchGid && !box.some(m => m.t === "watch")) box.unshift({ t: "watch", id: this.watchGid });
+        for (const m of box) this.ws.send(JSON.stringify(m));
         break;
       case "auth_fail": this.signOutLocal(); break;
       case "kicked": this.ws = null; toast("You signed in on another device", "#6B6880"); if (G && G.cfg.opp === "online") goHome(); break;
@@ -1826,6 +1973,11 @@ const Online = {
         if (this.inGame()) toast(d.online ? "Your opponent is back" : "Your opponent disconnected. Their clock keeps running.", d.online ? "#14B8A6" : "#6B6880");
         break;
       case "end": this.onEnd(d); break;
+      case "specs": this.specs = d.n; if (G) { updateStrip(); updateActions(); } break;
+      case "watch_state": this.startWatch(d); break;
+      case "watch_fail": this.watchGid = null; toast(d.msg, "#6B6880"); if (isWatch() && !G.s.winner && !G.forcedEnd) goHome(); break;
+      case "watch_end": this.onWatchEnd(d); break;
+      case "pstatus": if (isWatch() && !d.online) toast(`${pname(d.side)} disconnected. Their clock keeps running.`, "#6B6880"); break;
     }
   },
 
@@ -1837,7 +1989,7 @@ const Online = {
   },
   createRoom(mode) { if (!this.me) return this.authSheet("signup"); this.lastMode = mode; this.send({ t: "create", mode }); },
   cancelLobby() { if (this.lobby) { this.send({ t: "cancel" }); this.lobby = null; } },
-  onSheetClosed() { if (this.lobby) this.cancelLobby(); },
+  onSheetClosed() { if (this.lobby) this.cancelLobby(); this.stopLive(); },
   searchSheet(mode) {
     const r = this.me ? this.me.ratings[mode] : null;
     openSheet(`<div class="search"><div class="radar"><span></span><span></span><span></span><b>${MODE_NAME[mode]}</b></div>
@@ -1871,7 +2023,7 @@ const Online = {
 
   // ---------- games ----------
   startFromState(d) {
-    this.lobby = null; this.endInfo = null; this.oppOnline = d.opp_online !== false;
+    this.lobby = null; this.endInfo = null; this.oppOnline = d.opp_online !== false; this.specs = d.specs || 0; this.watchGid = null;
     const s = E.create(d.mode);
     for (const [c, w] of d.moves) { if (w) s.worm[s.turn]--; E.play(s, c); }
     this.deadline = now() + d.left;
@@ -1890,10 +2042,10 @@ const Online = {
   },
   sendMove(cell, worm, n) { this.send({ t: "move", cell, worm: worm ? 1 : 0, n }); },
   onMove(d) {
-    if (!G || G.cfg.opp !== "online") return;
+    if (!G || (G.cfg.opp !== "online" && G.cfg.opp !== "watch")) return;
     this.deadline = now() + d.left;
     if (d.n < G.s.moves) { updateHUD(); return; }          // echo of my own move
-    if (d.n > G.s.moves) { this.send({ t: "resume" }); return; }  // we missed something
+    if (d.n > G.s.moves) { this.send(isWatch() ? { t: "watch", id: G.cfg.gid } : { t: "resume" }); return; }  // we missed something
     const gameRef = G, s = G.s;
     G.busy = true;
     if (d.worm) { G.worm = true; refreshLegal(); toast(`${pname(s.turn, true)} opened a wormhole!`, "#8B5CF6"); SFX.wormhole(); }
@@ -1927,6 +2079,8 @@ const Online = {
   endLine() {
     const d = G.forcedEnd; if (!d) return "";
     if (d.winner === 0) return "Game aborted (no moves were made). No rating change.";
+    if (isWatch()) { const w = esc(pname(d.winner)), l = esc(pname(3 - d.winner));
+      return d.reason === "resign" ? `${l} resigned. <b>${w} wins!</b>` : d.reason === "time" ? `${l} ran out of time. <b>${w} wins!</b>` : `<b>${w} wins!</b>`; }
     const won = d.winner === G.cfg.human;
     return d.reason === "resign" ? (won ? "Your opponent resigned. <b>You win!</b>" : "You resigned.")
       : d.reason === "time" ? (won ? "Your opponent ran out of time. <b>You win!</b>" : "You ran out of time.") : "Game over.";
@@ -1963,19 +2117,13 @@ const Online = {
     $("lGo").onclick = () => { closeSheet(); this.send({ t: "resign" }); };
   },
   subtitle(cfg) {
+    if (cfg.opp === "watch") return `<span class="livetag">LIVE</span> Ranked · spectating`;
     const o = cfg.players[3 - cfg.human];
-    return `${cfg.rated ? "Ranked" : "Friend game"} · vs ${o.name}`;
+    return `${cfg.rated ? "Ranked" : "Friend game"} · vs ${esc(o.name)}`;
   },
-  onStart() {
-    const bar = $("vsbar"), on = G && G.cfg.opp === "online";
-    bar.classList.toggle("hidden", !on);
-    if (!on) return;
-    const P = G.cfg.players;
-    bar.innerHTML = [1, 2].map(p => `<div class="vp" id="vp${p}" style="--pc:${COL[p]}">${avatarHTML(P[p], 32)}<div class="vn"><b>${esc(P[p].name)}${p === G.cfg.human ? " (you)" : ""}</b>
-      <span>${p === 1 ? "X" : "O"} · ${P[p].rating}</span></div><div class="vclock" id="vc${p}"></div></div>`).join(`<div class="vs">VS</div>`);
-  },
+  onStart() {},
   tick() {
-    if (!G || G.cfg.opp !== "online") return;
+    if (!G || (G.cfg.opp !== "online" && G.cfg.opp !== "watch")) return;
     const s = G.s, left = Math.max(0, this.deadline - now()), over = s.winner || G.forcedEnd;
     const txt = over ? "" : `${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, "0")}`;
     for (const p of [1, 2]) {
@@ -1986,6 +2134,85 @@ const Online = {
     }
     const c = document.querySelector("#turnPill .clock"); if (c) c.textContent = over ? "" : " · " + txt;
   },
+
+  // ---------- spectating ----------
+  watch(id) {
+    if (this.status !== "online") { toast("Game servers are offline right now", "#6B6880"); return; }
+    if (this.inGame()) { toast("Finish your own game first!", "#6B6880"); return; }
+    closeSheet(); this.stopLive(); this.watchGid = id; this.watchEnd = null;
+    toast("Joining as a spectator…", "#8B5CF6");
+    this.send({ t: "watch", id });
+  },
+  stopWatching() {
+    if (this.watchGid) { const id = this.watchGid; this.watchGid = null; if (this.ready) this.send({ t: "unwatch", id }); }
+    this.specs = 0;
+    if (this.ws && this.wsGuest) { const ws = this.ws; this.ws = null; this.ready = false; this.outbox = []; setTimeout(() => { try { ws.close(); } catch (e) {} }, 300); }
+  },
+  startWatch(d) {
+    if (this.watchGid !== d.id) return; // we already left
+    const s = E.create(d.mode);
+    for (const [c, w] of d.moves) { if (w) s.worm[s.turn]--; E.play(s, c); }
+    this.deadline = now() + d.left; this.specs = d.specs || 0;
+    const same = G && isWatch() && G.cfg.gid === d.id;
+    if (same && G.s.moves === s.moves) { G.busy = false; updateHUD(); return; }
+    const cfg = { L: d.mode, opp: "watch", human: 0, diff: 0, rated: d.rated, gid: d.id, players: d.players, turnSecs: d.turn_secs };
+    const view = d.mode === 3 ? (s.target >= 0 ? (s.target / 9) | 0 : (d.moves.length ? (d.moves[d.moves.length - 1][0] / 81) | 0 : 4)) : 4;
+    closeSheet(); startGame(cfg, { s: E.toJSON(s), view });
+    if (!same) { SFX.whoosh(); stamp("LIVE", "#EF4444"); toast(`${d.players[1].name} vs ${d.players[2].name}`, "#8B5CF6"); }
+  },
+  onWatchEnd(d) {
+    this.watchEnd = d; this.watchGid = null; this.specs = 0;
+    if (!isWatch()) return;
+    if (G.s.winner) return; // finished on the board: endGame() is already celebrating
+    G.forcedEnd = d; G.over = true; G.busy = false; G.pending = -1; G.pinfo = null; G.endT = now();
+    updateHUD();
+    setTimeout(() => { if (d.winner === 0) { SFX.tieTune(); stamp("ABORTED", "#8E87A6"); } else { SFX.fanfare(); confetti(140); stamp(`${String(pname(d.winner)).toUpperCase().slice(0, 12)} WINS!`, COL[d.winner]); } }, 200);
+    setTimeout(() => this.showWatchEnd(), 1700);
+  },
+  showWatchEnd() {
+    if (!isWatch()) return;
+    if (!this.watchEnd) { setTimeout(() => this.showWatchEnd(), 400); return; }
+    const d = this.watchEnd, P = G.cfg.players, w = d.winner;
+    const title = w === 0 ? "ABORTED" : w === 3 ? "DRAW" : `${esc(P[w].name)} WINS`;
+    const rate = d.rated && d.ratings ? `<div class="wrates">${[1, 2].map(p => { const r = d.ratings[p]; if (!r) return "";
+      return `<div class="wr" style="--pc:${COL[p]}">${avatarHTML(P[p], 34)}<div><b>${esc(P[p].name)}</b><span>${r.old} → ${r.new}</span></div><em class="${r.delta >= 0 ? "up" : "down"}">${r.delta >= 0 ? "+" : ""}${r.delta}</em></div>`; }).join("")}</div>` : "";
+    openSheet(`<div class="end"><div class="medal">${w === 1 ? "X" : w === 2 ? "O" : "="}</div><div class="big">${title}</div>
+      <p class="sub">${w === 0 ? "Nobody moved in time, so it doesn't count." : `by ${REASON[d.reason] || d.reason}`}</p>${rate}
+      <div class="row"><button id="eHome">Menu</button><button id="eView">See board</button><button class="pri" id="eLive">MORE LIVE GAMES</button></div></div>`);
+    $("eHome").onclick = () => { closeSheet(); goHome(); };
+    $("eView").onclick = () => closeSheet();
+    $("eLive").onclick = () => this.liveSheet();
+  },
+
+  // ---------- live games list ----------
+  liveCard(g) {
+    const P = g.players, mins = Math.max(0, Math.floor((Date.now() / 1000 - g.started) / 60));
+    const side = p => `<div class="lside ${g.turn === p ? "act" : ""}" style="--pc:${COL[p]}">${avatarHTML(P[p], 34)}<b>${esc(P[p].name)}</b><span>${p === 1 ? "X" : "O"} · ${P[p].rating}</span></div>`;
+    return `<button class="lcard" data-id="${g.id}"><div class="ltop"><span class="lmode">${MODE_NAME[g.mode]}</span><span class="ldot">● LIVE</span>
+      <span class="lmeta">move ${g.moves + 1} · ${mins ? mins + " min" : "just started"}${g.specs ? ` · 👁 ${g.specs}` : ""}</span></div>
+      <div class="lvs">${side(1)}<span class="lv">VS</span>${side(2)}</div><div class="lwatch">WATCH ›</div></button>`;
+  },
+  async liveSheet() {
+    if (this.status !== "online") { toast("Game servers are offline right now", "#6B6880"); return; }
+    if (isWatch() && (G.s.winner || G.forcedEnd)) goHome();
+    openSheet(`<div class="live"><h2><span class="pulse"></span>Live games</h2>
+      <p class="sub2">Watch any public ranked game as it happens. Friend-code games are private, so they never show up here.</p>
+      <div id="liveRows" class="lrows"><p class="sub2">Loading…</p></div>
+      <div class="row"><button id="lvClose">Close</button><button class="pri" id="lvPlay">PLAY RANKED</button></div></div>`);
+    $("lvClose").onclick = closeSheet;
+    $("lvPlay").onclick = () => { closeSheet(); goHome(); prefs.opp = "online"; savePrefs(); refreshHome(); this.play(prefs.L); };
+    const load = async () => {
+      const box = $("liveRows"); if (!box) return this.stopLive();
+      const d = await this.api("/api/live").catch(() => null); if (!$("liveRows")) return;
+      if (!d || !d.ok) { box.innerHTML = `<p class="sub2">Couldn't load live games.</p>`; return; }
+      this.liveCount = d.games.length; this.refreshHome();
+      box.innerHTML = d.games.length ? d.games.map(g => this.liveCard(g)).join("")
+        : `<div class="lempty"><div class="lem">📡</div><b>No public games right now</b><span>${d.online} player${d.online === 1 ? "" : "s"} online. Start a ranked match and others can watch you play!</span></div>`;
+      box.querySelectorAll(".lcard").forEach(b => b.onclick = () => { SFX.tap(); this.watch(+b.dataset.id); });
+    };
+    this.stopLive(); await load(); this.liveTimer = setInterval(load, 5000);
+  },
+  stopLive() { clearInterval(this.liveTimer); this.liveTimer = 0; },
 
   // ---------- accounts ----------
   authSheet(kind, email = "") {
@@ -2072,7 +2299,7 @@ const Online = {
       if (!d.ok) { $("onErr").textContent = d.error; return; }
       this.me = d.user; this.refreshHome(); SFX.boardWin(); toast("Profile saved!", colour); closeSheet();
     };
-    $("pLB").onclick = () => this.leaderboardSheet(prefs.L);
+    $("pLB").onclick = () => { closeSheet(); this.lbPage(prefs.L); };
     $("pOut").onclick = async () => { await this.api("/api/logout", {}).catch(() => {}); this.signOutLocal(); closeSheet(); toast("Signed out", "#6B6880"); };
     $("pDel").onclick = () => {
       openSheet(`<h2>Delete your account?</h2><p style="margin-top:8px">This removes your profile, ratings and stats forever. Type your password to confirm.</p>
@@ -2092,40 +2319,45 @@ const Online = {
     const u = d.user;
     openSheet(`<div class="prof"><div class="phead">${avatarHTML(u, 72)}<div><h2>${esc(u.name)}</h2><p class="sub2">${u.online ? "🟢 Online now" : "Offline"}</p></div></div>
       ${this.statsHTML(u)}<h3>Recent games</h3>${this.recentHTML(u.recent)}
-      <div class="row"><button class="pri" id="ppBack">BACK TO LEADERBOARD</button></div></div>`);
-    $("ppBack").onclick = () => this.leaderboardSheet(this.lbMode || 3, this.lbPeriod || "all");
+      <div class="row"><button class="pri" id="ppBack">BACK</button></div></div>`);
+    $("ppBack").onclick = () => { closeSheet(); if (!$("lb").classList.contains("active")) this.lbPage(this.lbMode || 3, this.lbPeriod || "all"); };
   },
 
-  // ---------- leaderboards ----------
-  async leaderboardSheet(mode = 3, period = "all") {
+  // ---------- leaderboards (own page) ----------
+  leaderboardSheet(mode, period) { closeSheet(); this.lbPage(mode, period); },
+  lbScore(r, period) { return period === "all" ? r.score : (r.score >= 0 ? "+" : "") + r.score; },
+  async lbPage(mode = prefs.L || 3, period = this.lbPeriod || "all") {
     this.lbMode = mode; this.lbPeriod = period;
     if (this.status !== "online") { toast("Game servers are offline right now", "#6B6880"); return; }
-    const tabs = (items, cur, cls) => `<div class="tabs ${cls}">${items.map(([v, l]) => `<button data-v="${v}" class="${String(v) === String(cur) ? "on" : ""}">${l}</button>`).join("")}</div>`;
-    openSheet(`<div class="lb"><h2>🏆 Leaderboards</h2>
-      ${tabs([[1, "Classic"], [2, "Ultimate"], [3, "Cubed³"]], mode, "tm")}${tabs(PERIODS, period, "tp")}
-      <p class="sub2" style="margin:8px 0 6px">${period === "all" ? "Highest ratings. Players appear after 10 ranked games." : "Most rating points gained " + (period === "day" ? "today" : period === "week" ? "this week" : "this month") + " in ranked games."}</p>
-      <div id="lbRows" class="lbrows"><p class="sub2">Loading…</p></div>
-      <details class="how"><summary>How ranking works</summary>
-        <p>Everyone starts at <b>1000</b>. Ranked wins and losses move your rating using the same Elo system chess uses:</p>
-        <ul><li>Beat a <b>stronger</b> player and you gain a lot. Beat a weaker one and you only gain a little.</li>
-        <li>Lose to a weaker player and you drop a lot. Draws move you toward your opponent.</li>
-        <li>Your first <b>10 games are placement</b>: ratings move fast (up to ±40) while the game figures you out. After that, ±24, then ±16, and only ±12 once you reach Master.</li>
-        <li>Each mode (Classic, Ultimate, Cubed³) has its own rating.</li></ul>
-        <div class="tiers">${TIER_LIST.slice().reverse().map(([f, n]) => `<span>${tierBadge(n)} <small>${f ? f + "+" : "start"}</small></span>`).join("")}</div>
-        <p class="sub2">Grandmaster means winning far more than you lose against other strong players. Most players finish around Silver or Gold.</p>
-      </details>
-      <div class="row"><button class="pri" id="lbClose">DONE</button></div></div>`);
-    document.querySelectorAll(".tm button").forEach(b => b.onclick = () => { SFX.tap(); this.leaderboardSheet(+b.dataset.v, period); });
-    document.querySelectorAll(".tp button").forEach(b => b.onclick = () => { SFX.tap(); this.leaderboardSheet(mode, b.dataset.v); });
-    $("lbClose").onclick = closeSheet;
+    show("lb"); $("lb").scrollTop = 0; $("lbScroll").scrollTop = 0;
+    document.querySelectorAll("#lbModes button").forEach(b => b.classList.toggle("on", +b.dataset.v === mode));
+    document.querySelectorAll("#lbPeriods button").forEach(b => b.classList.toggle("on", b.dataset.v === period));
+    const label = { day: "today", week: "this week", month: "this month" }[period];
+    $("lbSub").textContent = `${MODE_NAME[mode]} · ${period === "all" ? "All-time" : label[0].toUpperCase() + label.slice(1)}`;
+    $("lbNote").innerHTML = period === "all" ? `Ranked by <b>rating</b>. You appear after 10 ranked games.` : `Ranked by rating points <b>gained ${label}</b> in ranked games.`;
+    $("lbPodium").innerHTML = `<div class="podload"></div>`; $("lbList").innerHTML = ""; $("lbMe").classList.add("hidden");
     const d = await this.api(`/api/leaderboard?mode=${mode}&period=${period}`).catch(() => null);
-    const box = $("lbRows"); if (!box) return;
-    if (!d || !d.ok) { box.innerHTML = `<p class="sub2">Couldn't load the leaderboard.</p>`; return; }
-    if (!d.rows.length) { box.innerHTML = `<p class="sub2">Nobody here yet. ${period === "all" ? "Play 10 ranked games to be first!" : "Win a ranked game to take the top spot!"}</p>`; return; }
-    box.innerHTML = d.rows.map((r, i) => `<button class="lbr ${this.me && r.id === this.me.id ? "me" : ""}" data-id="${r.id}"><span class="rk">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span>
-      ${avatarHTML(r, 32)}<span class="ln"><b>${esc(r.name)}</b>${tierBadge(r.tier)}</span>
-      <span class="sc">${period === "all" ? r.score : (r.score >= 0 ? "+" : "") + r.score}<small>${period === "all" ? `${r.games} games` : `${r.wins}W of ${r.games}`}</small></span></button>`).join("");
-    document.querySelectorAll(".lbr").forEach(b => b.onclick = () => { SFX.tap(); this.publicProfile(b.dataset.id); });
+    if (this.lbMode !== mode || this.lbPeriod !== period) return; // user switched tabs while loading
+    if (!d || !d.ok) { $("lbPodium").innerHTML = `<p class="sub2" style="text-align:center">Couldn't load the leaderboard.</p>`; return; }
+    const rows = d.rows, me = this.me ? this.me.id : -1;
+    const pod = rank => { const r = rows[rank - 1];
+      if (!r) return `<div class="pod p${rank} empty"><div class="pav"><span class="avatar ghost">?</span></div><b>Open spot</b><small>&nbsp;</small><div class="pblock"><span>${rank}</span></div></div>`;
+      return `<button class="pod p${rank} ${r.id === me ? "me" : ""}" data-id="${r.id}"><div class="pav">${rank === 1 ? `<span class="crown">👑</span>` : ""}${avatarHTML(r, rank === 1 ? 70 : 56)}</div>
+        <b>${esc(r.name)}</b>${tierBadge(r.tier)}<div class="pscore">${this.lbScore(r, period)}<small>${period === "all" ? "rating" : "pts"}</small></div><div class="pblock"><span>${rank}</span></div></button>`; };
+    $("lbPodium").innerHTML = pod(2) + pod(1) + pod(3);
+    $("lbList").innerHTML = rows.length > 3 ? rows.slice(3).map((r, i) => `<button class="lbr ${r.id === me ? "me" : ""}" data-id="${r.id}"><span class="rk">${i + 4}</span>
+      ${avatarHTML(r, 36)}<span class="ln"><b>${esc(r.name)}</b>${tierBadge(r.tier)}</span>
+      <span class="sc">${this.lbScore(r, period)}<small>${period === "all" ? `${r.games} games · ${r.wins}W` : `${r.wins}W of ${r.games}`}</small></span></button>`).join("")
+      : rows.length ? "" : `<div class="lempty"><div class="lem">🏆</div><b>Nobody here yet</b><span>${period === "all" ? "Play 10 ranked games to claim the top spot." : `Win a ranked game ${label} to take #1.`}</span></div>`;
+    document.querySelectorAll("#lb .pod[data-id], #lb .lbr").forEach(b => b.onclick = () => { SFX.tap(); this.publicProfile(b.dataset.id); });
+    const bar = $("lbMe"); bar.classList.remove("hidden");
+    if (!this.me) bar.innerHTML = `<span class="mt">Sign in to see where you rank</span><button class="pri" id="lbSign">SIGN IN</button>`;
+    else if (d.me && d.me.rank) bar.innerHTML = `<span class="mrk">#${d.me.rank}</span>${avatarHTML(this.me, 34)}<span class="mt"><b>You</b><small>of ${d.total} ranked</small></span>
+      <span class="mscore">${this.lbScore(d.me, period)}<small>${period === "all" ? "rating" : "pts"}</small></span>`;
+    else bar.innerHTML = `${avatarHTML(this.me, 34)}<span class="mt"><b>You're not on this board yet</b><small>${period === "all" && d.me && d.me.need ? `Play ${d.me.need} more ranked game${d.me.need === 1 ? "" : "s"} to get placed.` : `Win a ranked game ${label || ""} to get on it.`}</small></span>
+      <button class="pri" id="lbPlay">PLAY</button>`;
+    if ($("lbSign")) $("lbSign").onclick = () => this.authSheet("login");
+    if ($("lbPlay")) $("lbPlay").onclick = () => { show("home"); prefs.L = mode; prefs.opp = "online"; savePrefs(); refreshHome(); this.play(mode); };
   },
 
   // ---------- home panel ----------
@@ -2138,7 +2370,10 @@ const Online = {
       : "Game servers are offline right now. You can still play Pass &amp; Play or vs AI.";
     $("onOut").classList.toggle("hidden", !onl || !!this.me);
     $("onIn").classList.toggle("hidden", !onl || !this.me);
-    $("lbBtn").classList.toggle("hidden", !onl);
+    $("lbBtn").classList.toggle("hidden", !onl); $("liveBtn").classList.toggle("hidden", !onl);
+    const lc = this.liveCount;
+    $("liveSub").textContent = lc ? `${lc} public game${lc === 1 ? "" : "s"} happening now` : "Watch ranked games as they happen";
+    $("liveBtn").classList.toggle("hot", lc > 0);
     if (this.me) {
       const r = this.me.ratings[prefs.L];
       $("meCard").innerHTML = `${avatarHTML(this.me, 46)}<div class="mi"><b>${esc(this.me.name)}</b><span>${MODE_NAME[prefs.L]} · <b>${r.rating}</b> ${tierBadge(r.tier)}</span>
@@ -2158,10 +2393,21 @@ $("onLogin").onclick = () => { SFX.init(); SFX.tap(); Online.authSheet("login");
 $("meCard").onclick = () => { SFX.init(); SFX.tap(); Online.profileSheet(); };
 $("createRoomBtn").onclick = () => { SFX.init(); SFX.tap(); Online.createRoom(prefs.L); };
 $("joinRoomBtn").onclick = () => { SFX.init(); SFX.tap(); Online.joinSheet(); };
-$("lbBtn").onclick = () => { SFX.init(); SFX.tap(); Online.leaderboardSheet(prefs.L); };
+$("lbBtn").onclick = () => { SFX.init(); SFX.tap(); Online.lbPage(prefs.L); };
+$("liveBtn").onclick = () => { SFX.init(); SFX.tap(); Online.liveSheet(); };
+$("lbTiers").innerHTML = TIER_LIST.slice().reverse().map(([f, n]) => `<span>${tierBadge(n)} <small>${f ? f + "+" : "start"}</small></span>`).join("");
+$("lbBack").onclick = () => { SFX.tap(); show("home"); refreshHome(); };
+$("lbLiveBtn").onclick = () => { SFX.tap(); Online.liveSheet(); };
+document.querySelectorAll("#lbModes button").forEach(b => b.onclick = () => { SFX.tap(); haptic(); Online.lbPage(+b.dataset.v, Online.lbPeriod); });
+document.querySelectorAll("#lbPeriods button").forEach(b => b.onclick = () => { SFX.tap(); Online.lbPage(Online.lbMode, b.dataset.v); });
 $("srvStatus").onclick = () => { if (Online.status !== "online") Online.discover(); };
 setInterval(() => { const t = $("searchT"); if (t && Online.lobby === "queue") { const s = Math.floor((now() - Online.lobbyT) / 1000); t.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; } }, 500);
 setInterval(() => { if ($("home").classList.contains("active") && prefs.opp === "online" && Online.status !== "online") Online.discover(); }, 60000);
+setInterval(async () => {
+  if (!$("home").classList.contains("active") || Online.status !== "online" || prefs.opp !== "online") return;
+  const d = await Online.api("/api/status").catch(() => null);
+  if (d && d.ok) { Online.info = d; Online.liveCount = d.live || 0; Online.refreshHome(); }
+}, 20000);
 Online.discover();
 
 </script>
