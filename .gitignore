@@ -7,3 +7,4 @@ server/*.db
 server/*.db-*
 server/cloudflared.exe
 __pycache__/
+server/run-log.txt*

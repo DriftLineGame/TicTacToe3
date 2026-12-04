@@ -14,7 +14,7 @@ from aiohttp import web, WSMsgType
 
 from engine import State
 
-VERSION = "3.0"
+VERSION = "3.3"
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(HERE, *a)
 START_TIME = time.time()
